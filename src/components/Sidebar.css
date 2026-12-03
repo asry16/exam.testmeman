@@ -36,19 +36,19 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 32px;
-  padding: 24px 32px;
+  padding: 100px 32px 24px;
 }
 
 .sidebar {
   width: 264px;
   flex: 0 0 264px;
   position: sticky;
-  top: 24px;
+  top: 100px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 16px;
-  max-height: calc(100vh - 48px);
+  max-height: calc(100vh - 124px);
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -207,7 +207,7 @@ body {
 
 @media (max-width: 900px) {
   .app-layout {
-    padding: 80px 16px 32px;
+    padding: 88px 16px 32px;
   }
 
   .sidebar-mobile-toggle {
@@ -276,4 +276,17 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.workspace-placeholder {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 124px);
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
 }
