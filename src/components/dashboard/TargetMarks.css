@@ -1,0 +1,171 @@
+
+.target-marks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.target-marks-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.target-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.target-label,
+.target-hours span,
+.target-recommendations-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.target-gap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.target-gap strong {
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.target-gap span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.target-hours {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.target-hours strong {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+
+.target-hours span {
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.target-divider {
+  height: 1px;
+  margin: 24px 0;
+  background: var(--line);
+}
+
+.target-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.target-recommendations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.target-recommendations-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.target-recommendations-heading span {
+  letter-spacing: 0;
+}
+
+.target-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.target-topic-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.target-topic-rank {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.target-topic-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.target-topic-score {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.target-topic-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--raised);
+}
+
+.target-topic-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--yellow);
+  transition: width var(--transition);
+}
+
+.target-disclaimer {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .target-marks-card {
+    padding: 20px 16px;
+  }
+
+  .target-gap strong {
+    font-size: 36px;
+  }
+
+  .target-hours strong {
+    font-size: 21px;
+  }
+
+  .target-topic-info {
+    gap: 8px;
+  }
+
+  .target-topic-score {
+    font-size: 11px;
+  }
+}

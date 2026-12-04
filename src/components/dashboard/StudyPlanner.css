@@ -1,0 +1,253 @@
+
+.study-planner {
+  margin-top: 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.section-heading h2 {
+  margin: 5px 0 0;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.planner-date {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.planner-card {
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.planner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.planner-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.planner-duration-options {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.planner-duration-options button {
+  min-width: 76px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.planner-duration-options button:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.planner-duration-options button.selected {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #1a1712;
+}
+
+.planner-total-time {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.planner-total-time strong {
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.planner-total-time span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.planner-progress {
+  margin-top: 24px;
+}
+
+.planner-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.planner-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--raised);
+}
+
+.planner-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--yellow);
+  transition: width 0.25s ease;
+}
+
+.planner-tasks {
+  display: grid;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.planner-task {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.planner-task:hover {
+  border-color: var(--yellow);
+  background: var(--raised);
+}
+
+.planner-task input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.planner-task-check {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  color: #1a1712;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.planner-task input:focus-visible + .planner-task-check {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.planner-task.completed .planner-task-check {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.planner-task-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.planner-task.completed .planner-task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.planner-task-duration {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.planner-completion-message {
+  margin: 15px 0 0;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .planner-card {
+    padding: 17px;
+  }
+
+  .planner-top {
+    align-items: flex-start;
+  }
+
+  .planner-duration-options {
+    flex-wrap: wrap;
+  }
+
+  .planner-duration-options button {
+    min-width: 65px;
+    padding: 9px 10px;
+  }
+
+  .planner-task {
+    gap: 9px;
+    padding: 10px;
+  }
+}

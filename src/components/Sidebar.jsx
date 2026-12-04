@@ -1,21 +1,32 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import "./Sidebar.css";
 
 const mainItems = [
   {
     label: "Home",
     href: "#top",
-    icon: <><path d="m3 11 9-7 9 7v9H3z" /></>,
+    icon: (
+      <>
+        <path d="m3 11 9-7 9 7v9H3z" />
+        <path d="M9 20v-6h6v6" />
+      </>
+    ),
   },
   {
     label: "My exams",
     href: "#exam",
-    icon: <><path d="M5 4h14v16H5z" /><path d="M9 8h6M9 12h6" /></>,
+    icon: (
+      <>
+        <rect x="5" y="4" width="14" height="16" rx="2" />
+        <path d="M9 8h6M9 12h6" />
+      </>
+    ),
   },
   {
     label: "Practice now",
     href: "#start",
-    icon: <><path d="M8 5v14l11-7z" /></>,
+    icon: <path d="M8 5v14l11-7z" />,
   },
 ];
 
@@ -23,17 +34,34 @@ const progressItems = [
   {
     label: "My target",
     href: "#target",
-    icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></>,
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4" />
+      </>
+    ),
   },
   {
     label: "My topics",
     href: "#topics",
-    icon: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
+    icon: (
+      <>
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="6" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <rect x="14" y="14" width="6" height="6" rx="1" />
+      </>
+    ),
   },
   {
     label: "My speed",
     href: "#speed",
-    icon: <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 3h6" /></>,
+    icon: (
+      <>
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2 2M9 3h6" />
+      </>
+    ),
   },
 ];
 
@@ -54,7 +82,7 @@ function SidebarIcon({ children }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -64,35 +92,40 @@ function SidebarIcon({ children }) {
   );
 }
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleEscape(event) {
+      if (event.key === "Escape") onClose();
+    }
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen, onClose]);
+
   const [activeItem, setActiveItem] = useState("Home");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   function navigate(label) {
     setActiveItem(label);
-    setMobileOpen(false);
+    onClose();
   }
 
   return (
     <>
       <button
-        className="sidebar-mobile-toggle"
-        onClick={() => setMobileOpen(true)}
-        aria-label="Open navigation menu"
-        aria-expanded={mobileOpen}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-
-      <div
-        className={`sidebar-overlay ${mobileOpen ? "visible" : ""}`}
-        onClick={() => setMobileOpen(false)}
-        aria-hidden="true"
+        className={`sidebar-overlay ${isOpen ? "visible" : ""}`}
+        type="button"
+        aria-label="Close navigation menu"
+        onClick={onClose}
+        tabIndex={isOpen ? 0 : -1}
       />
 
-      <aside className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
+      <aside
+        className={`sidebar ${isOpen ? "mobile-open" : ""}`}
+        aria-label="Dashboard sidebar"
+      >
         <div className="sidebar-profile">
           <div className="sidebar-avatar">DR</div>
           <div>
@@ -138,31 +171,43 @@ function Sidebar() {
             ))}
           </div>
 
-          <details className="sidebar-more">
-            <summary className="sidebar-item">
+          <div className="sidebar-more">
+            <button
+              className="sidebar-item sidebar-more-trigger"
+              type="button"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((current) => !current)}
+            >
               <SidebarIcon>
-                <><circle cx="6" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="18" cy="12" r="1" /></>
+                <>
+                  <circle cx="6" cy="12" r="1" />
+                  <circle cx="12" cy="12" r="1" />
+                  <circle cx="18" cy="12" r="1" />
+                </>
               </SidebarIcon>
               <span>More</span>
-              <SidebarIcon>
-                <path d="m6 9 6 6 6-6" />
-              </SidebarIcon>
-            </summary>
+              <span className={`sidebar-chevron ${moreOpen ? "expanded" : ""}`}>
+                ⌄
+              </span>
+            </button>
 
-            <div className="sidebar-more-items">
-              {moreItems.map((item) => (
-                <button
-                  key={item}
-                  className={`sidebar-item sidebar-more-link ${
-                    activeItem === item ? "active" : ""
-                  }`}
-                  onClick={() => navigate(item)}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </details>
+            {moreOpen && (
+              <div className="sidebar-more-items">
+                {moreItems.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={`sidebar-item sidebar-more-link ${
+                      activeItem === item ? "active" : ""
+                    }`}
+                    onClick={() => navigate(item)}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
       </aside>
     </>

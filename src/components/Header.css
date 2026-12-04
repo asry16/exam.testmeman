@@ -1,3 +1,4 @@
+
 .top-header {
   position: fixed;
   top: 16px;
@@ -15,6 +16,7 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
+  box-shadow: 0 4px 20px rgb(26 23 18 / 4%);
 }
 
 .header-brand,
@@ -49,7 +51,7 @@
   text-decoration: none;
   font: inherit;
   cursor: pointer;
-  transition: background .25s, color .25s;
+  transition: background 0.25s, color 0.25s;
 }
 
 .header-links > a:hover,
@@ -60,6 +62,12 @@
 
 .header-more {
   position: relative;
+}
+
+.header-more > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .header-dropdown {
@@ -73,7 +81,7 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
-  box-shadow: 0 12px 32px #0002;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
 }
 
 .header-dropdown a {
@@ -88,23 +96,31 @@
   background: var(--raised);
 }
 
-.header-action,
-.header-language {
-  min-height: 38px;
-  padding: 8px 11px;
+.header-action {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
 }
 
-.header-streak {
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  font-size: 13px;
-  white-space: nowrap;
+.header-action svg,
+.header-menu svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-action:hover {
+  background: var(--raised);
 }
 
 .header-avatar {
@@ -121,18 +137,18 @@
 
 .header-menu {
   display: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--text);
-  font-size: 22px;
   cursor: pointer;
 }
 
 @media (max-width: 1100px) {
-  .header-links .header-more {
-    display: none;
-  }
-
+  .header-links .header-more,
   .header-links > a:nth-child(2) {
     display: none;
   }
@@ -140,15 +156,10 @@
 
 @media (max-width: 900px) {
   .header-menu {
-    display: block;
+    display: grid;
   }
 
   .header-links {
-    display: none;
-  }
-
-  .header-language,
-  .header-streak {
     display: none;
   }
 

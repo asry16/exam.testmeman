@@ -1,0 +1,33 @@
+
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 100px 32px 24px;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 124px);
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace .site-footer {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    padding: 88px 16px 32px;
+  }
+}

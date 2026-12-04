@@ -1,55 +1,86 @@
-# TestMeMan Student Dashboard
 
-A responsive student preparation dashboard built with React, JavaScript, Vite and CSS. The goal is to create a unified space for students to manage exams, practice, and track preparation progress.
+# TestMeMan Dashboard
+
+A responsive exam preparation dashboard frontend developed for TestMeMan.
+
+## Overview
+
+The dashboard provides a structured interface for students to explore their exam preparation, manage study sessions, and review performance insights.
+
+## Features
+
+- Responsive dashboard layout
+- Light and dark theme support
+- Exam selection and overview
+- Exam countdown with support for unannounced dates
+- Interactive daily study planner
+- Study session progress tracking
+- Target marks recommendations
+- Subject-wise topic strength overview
+- Speed analysis
+- Marks loss analysis
+- Responsive navigation sidebar
+- Reusable React components
 
 ## Tech Stack
 
 - React
 - JavaScript
 - Vite
-- CSS
+- CSS3
 
-## Implemented Features
+## Project Structure
 
-### 1. Header
-- TestMeMan logo and navigation
-- My Exams, Dashboard, Prepare and Leaderboard links
-- Expandable More dropdown
-- Search control
-- Language selector UI
-- Light/dark theme toggle
-- Streak indicator and student avatar
+```text
+src/
+├── components/
+│   ├── dashboard/
+│   │   ├── ExamOverview.jsx
+│   │   ├── ExamOverview.css
+│   │   ├── StudyPlanner.jsx
+│   │   ├── StudyPlanner.css
+│   │   ├── TargetMarks.jsx
+│   │   ├── TargetMarks.css
+│   │   ├── TopicStrength.jsx
+│   │   ├── TopicStrength.css
+│   │   ├── SpeedAnalysis.jsx
+│   │   ├── SpeedAnalysis.css
+│   │   ├── MarksLoss.jsx
+│   │   └── MarksLoss.css
+│   ├── Dashboard.jsx
+│   ├── Dashboard.css
+│   ├── Header.jsx
+│   ├── Header.css
+│   ├── Sidebar.jsx
+│   ├── Sidebar.css
+│   ├── Footer.jsx
+│   └── Footer.css
+├── data/
+│   └── dashboardData.js
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
 
-### 2. Sidebar
-- Student profile section
-- Home, My Exams and Practice Now navigation
-- My Progress section:
-  - My Target
-  - My Topics
-  - My Speed
-- Expandable More section:
-  - Past Tests
-  - Saved Questions
-  - Streak and Rewards
-  - Leaderboard
-  - Refer Friends
-  - Passes
-  - Settings
-- Active navigation styling
-- Responsive mobile navigation
+## Getting Started
 
-### 3. Footer
-- Government exam categories
-- Entrance exam categories
-- Other exam categories
-- Copyright and brand tagline
+### Prerequisites
 
-## Project Setup
+- Node.js
+- npm
+
+### Installation
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/asry16/exam.testmeman.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd exam.testmeman
 ```
 
@@ -65,29 +96,26 @@ Start the development server:
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+## Production Build
 
-## Project Status
+Run:
 
-**Completed:**
-- Initial React + Vite setup
-- Responsive sidebar
-- Header navigation
-- Footer section
-- Initial theme styling
+```bash
+npm run build
+```
 
-**Upcoming:**
-- Main dashboard layout
-- Exam selection and management
-- Study planner
-- Performance analytics
-- Topic tracking
-- Backend integration
+## Data and Backend Integration
+
+The current dashboard uses illustrative frontend data stored in `src/data/dashboardData.js`.
+
+The frontend is structured so that the sample data can be replaced with API responses when backend integration is ready.
+
+No live student performance or backend-connected analytics are claimed by this preview.
 
 ## Development Notes
 
-This project is currently frontend-focused. Mock content and local UI interactions will be used until backend integration is introduced.
-
----
-
-Built for TestMeMan.
+- UI sections are separated into reusable components.
+- Shared design tokens are maintained in `src/index.css`.
+- Dashboard data is separated from presentation logic.
+- Responsive styles are maintained alongside their respective components.
+- Sample analytics are clearly identified as illustrative data.

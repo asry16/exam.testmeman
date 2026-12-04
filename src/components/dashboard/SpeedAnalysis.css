@@ -1,0 +1,126 @@
+
+.speed-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.speed-analysis-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.speed-analysis-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.speed-analysis-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.speed-analysis-header h3 {
+  margin: 7px 0 0;
+  font-size: 17px;
+}
+
+.speed-analysis-date {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.speed-analysis-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.speed-analysis-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.speed-analysis-stat strong {
+  font-size: clamp(19px, 3vw, 27px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.speed-analysis-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.speed-analysis-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+}
+
+.speed-analysis-insight-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #1a1712;
+  font-size: 18px;
+}
+
+.speed-analysis-insight strong {
+  font-size: 13px;
+}
+
+.speed-analysis-insight p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.speed-analysis-disclaimer {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .speed-analysis-card {
+    padding: 20px 16px;
+  }
+
+  .speed-analysis-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .speed-analysis-stat {
+    padding: 14px;
+  }
+}
